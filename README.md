@@ -1,18 +1,18 @@
 # Nikolai Kalabin
 
-**Vulnerability management.** OVAL and NVD feeds, detection logic for installed
-software, and the pipelines that turn vendor advisories into something a
-scanner can act on. The Linux side is test stands: Ansible, Terraform,
-OpenStack.
+**Security engineer, vulnerability management.** I build the pipelines that
+turn OVAL and NVD feeds into detection logic a scanner can act on. The Linux
+side is test stands: Ansible, Terraform, OpenStack.
 
-SecMemOps, if the word looks made up: security, memes, ops. Mostly the first
-and the third.
+The bio says SecMemOps and nothing else: security, memes, ops. Mostly the
+first and the third.
 
 ## Currently
 
 - Building a declarative pipeline that ingests vendor vulnerability feeds and
   emits normalized expertise data.
-- Sending small fixes upstream when I find something reproducible.
+- One open PR: [NetAlertX #1930](https://github.com/netalertx/NetAlertX/pull/1930),
+  where GraphQL `limit` was ignored when `page` was omitted. Waiting on review.
 
 ## Upstream work
 
@@ -21,20 +21,11 @@ and the third.
 | [nano](https://github.com/madnight/nano/commit/7a3b2313ab6bd6c755547be44b3e12019238b2c5) | `display`: show the `</>` markers in inverse video also when the terminal has no colors. Sent as a patch, committed by the maintainer. |
 | [ansible/ansible#88044](https://github.com/ansible/ansible/pull/88044) | `regex_replace`: report the real substitution count in the error |
 | [PlakarKorp/plakar#2727](https://github.com/PlakarKorp/plakar/pull/2727) | man pages: spelling, grammar, and missing options |
-| [endoflife.date#10037](https://github.com/endoflife-date/endoflife.date/pull/10037) | OpenSearch: bump to 2.19.5, which had shipped but had no GitHub release |
-| [endoflife.date#9984](https://github.com/endoflife-date/endoflife.date/pull/9984), [#9983](https://github.com/endoflife-date/endoflife.date/pull/9983), [#9982](https://github.com/endoflife-date/endoflife.date/pull/9982), [#9949](https://github.com/endoflife-date/endoflife.date/pull/9949) | version commands for Prometheus, Grafana, Plesk, OpenSearch, so the site can read a version from a container |
+| [endoflife.date](https://github.com/endoflife-date/endoflife.date/pulls?q=is%3Apr+author%3Ankalabin) | version commands for Prometheus, Grafana, Plesk and OpenSearch, so the site can read a version from a container |
 
-Open:
-
-| Project | Change |
-| --- | --- |
-| [netalertx/NetAlertX#1930](https://github.com/netalertx/NetAlertX/pull/1930) | GraphQL: `limit` was ignored when `page` was omitted |
-
-Closed after a maintainer superseded it:
-
-| Project | Change |
-| --- | --- |
-| [vim/vim#22189](https://github.com/vim/vim/pull/22189) | `getinfo()`: read defaults through `stropt_get_default_val()`. The maintainer opened [#22211](https://github.com/vim/vim/pull/22211) to widen the fix to all option types, so I closed mine. |
+[My vim #22189](https://github.com/vim/vim/pull/22189) I closed myself: the
+maintainer opened [#22211](https://github.com/vim/vim/pull/22211) with the same
+approach and wider coverage, and that is the right fix.
 
 ## What I run at home
 
@@ -44,10 +35,14 @@ addresses over BGP through OPNsense, so services get routable LAN addresses
 instead of port-forwards. Gateway API for ingress, Longhorn for storage with
 two replicas per volume.
 
-[boutique-gitops](https://github.com/nkalabin/boutique-gitops) is the
-infrastructure for that cluster, laid out as kustomize overlays. The Online
-Boutique manifests inside it are upstream; the networking, storage and routing
-around them are mine.
+Two repositories hold the config:
+
+- **[boutique-gitops](https://github.com/nkalabin/boutique-gitops)**: kustomize
+  overlays for Online Boutique on that cluster. The manifests are upstream; the
+  Cilium BGP, Gateway API and Longhorn wiring around them are mine.
+- **[packer-cloud-image-builder](https://github.com/nkalabin/packer-cloud-image-builder)**:
+  Packer templates for cloud images, with cloud-init and kickstart examples for
+  Ubuntu, Debian and CentOS.
 
 ## How I work
 
