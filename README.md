@@ -11,8 +11,10 @@ first and the third.
 
 - Building a declarative pipeline that ingests vendor vulnerability feeds and
   emits normalized expertise data.
-- One open PR: [NetAlertX #1930](https://github.com/netalertx/NetAlertX/pull/1930),
-  where GraphQL `limit` was ignored when `page` was omitted. Waiting on review.
+- Following [rclone #10642](https://github.com/rclone/rclone/issues/10642),
+  where `--max-depth 0` means "unlimited" for `ls` and "top level only" for
+  `copy`. A fix is up as [PR #10684](https://github.com/rclone/rclone/pull/10684)
+  and is still being worked through.
 
 ## Upstream work
 
@@ -21,6 +23,7 @@ first and the third.
 | [nano](https://github.com/madnight/nano/commit/7a3b2313ab6bd6c755547be44b3e12019238b2c5) | `display`: show the `</>` markers in inverse video also when the terminal has no colors. Sent as a patch, committed by the maintainer. |
 | [ansible/ansible#88044](https://github.com/ansible/ansible/pull/88044) | `regex_replace`: report the real substitution count in the error |
 | [PlakarKorp/plakar#2727](https://github.com/PlakarKorp/plakar/pull/2727) | man pages: spelling, grammar, and missing options |
+| [netalertx/NetAlertX#1930](https://github.com/netalertx/NetAlertX/pull/1930) | GraphQL: `limit` was ignored when `page` was omitted |
 | [endoflife.date](https://github.com/endoflife-date/endoflife.date/pulls?q=is%3Apr+author%3Ankalabin) | version commands for Prometheus, Grafana, Plesk and OpenSearch, so the site can read a version from a container |
 
 [My vim #22189](https://github.com/vim/vim/pull/22189) I closed myself: the
